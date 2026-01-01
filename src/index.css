@@ -1,0 +1,70 @@
+:root {
+  --bg-dark: #0b1120;
+  --bg-surface: rgba(30, 41, 59, 0.4);
+  --bg-surface-hover: rgba(51, 65, 85, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --primary-red: #ef4444;
+  --primary-blue: #3b82f6;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent-gradient: linear-gradient(135deg, #ef4444 0%, #3b82f6 100%);
+  --blur-amount: 12px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --spacing-container: 2rem; /* Reduced from 8vw to 2rem */
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: "Outfit", sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+  background-image: radial-gradient(
+      circle at 0% 0%,
+      rgba(59, 130, 246, 0.1) 0%,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(239, 68, 68, 0.1) 0%,
+      transparent 40%
+    );
+}
+
+/* Ensure Bootstrap doesn't override with white */
+#root {
+  background-color: var(--bg-dark);
+}
+
+/* Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Utility Classes for Glassmorphism */
+.glass-panel {
+  background: var(--bg-surface);
+  backdrop-filter: blur(var(--blur-amount));
+  -webkit-backdrop-filter: blur(var(--blur-amount));
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.text-gradient {
+  background: var(--accent-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
